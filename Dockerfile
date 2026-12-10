@@ -39,7 +39,7 @@ RUN set -eu; if [ "$PYTHON_TOOLS" = 1 ]; then \
       tar -xzf "$artifact" && install -m 755 "uv-${arch}-unknown-linux-gnu/uv" /opt/uv/bin/uv && \
       install -m 755 "uv-${arch}-unknown-linux-gnu/uvx" /opt/uv/bin/uvx && \
       cd /tmp/python-tools && uv pip install --system --break-system-packages \
-        --exclude-newer "$(date --utc --date='7 days ago' +%Y-%m-%dT%H:%M:%SZ)" -r requirements.txt; \
+        --exclude-newer "$(date --utc --date='24 hours ago' +%Y-%m-%dT%H:%M:%SZ)" -r requirements.txt; \
     elif [ "$PYTHON_TOOLS" != 0 ]; then exit 1; fi && rm -rf /tmp/*
 COPY --chmod=755 entrypoint.sh /home/claude/entrypoint.sh
 COPY --chmod=755 scripts/install-agent-clis.sh /opt/agentbox/install-agent-clis.sh
